@@ -1,0 +1,47 @@
+{% extends "layout/base.html" %}{% block main %}
+<section class="inside">
+{% if not selected %}
+<form class="filters"><h1>{{ title }}</h1>
+<label>Поиск<input type="search" name="q" value="{{ request.GET.q }}" placeholder="Картина, художник, год"></label>
+<button class="primary">Найти</button>
+<details {% if mode != 'search' or request.GET.era or request.GET.style or request.GET.artist %}open{% endif %}><summary>Фильтры</summary>
+<div>{% for field,values in filters.items %}<label>{% if field == "artist" %}Художник{% elif field == "style" %}Направление{% else %}Эпоха{% endif %}
+<select name="{{ field }}"><option value="">Все</option>{% for value in values %}<option {% if field == 'style' and request.GET.style == value or field == 'era' and request.GET.era == value or field == 'artist' and request.GET.artist == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></label>{% endfor %}
+<a href="{{ request.path }}">Сбросить</a></div></details></form>
+{% endif %}
+<div id="results" data-mode="{{ mode }}" aria-live="polite">
+{% if entries %}
+<div class="directory">
+{% for item in entries %}
+<a href="{{ item.url }}" class="entry" data-cover="{{ item.cover.original }}">
+  <div class="crop">
+    {% if item.info.image %}<img src="/static/{{ item.info.image }}" alt="{{ item.info.credit }}">
+    {% else %}<img src="{{ item.cover.src }}" alt="Фрагмент картины «{{ item.cover.title }}»">{% endif %}
+  </div>
+  <div class="entry-copy">
+    <small>{{ item.info.period|default:item.cover.era }}</small>
+    <h2>{{ item.name }}</h2>
+    <p>{% if item.info %}{{ item.info.intro }}{% else %}{{ item.cover.title }} · {{ item.cover.year }}{% endif %}</p>
+    <span>{% if mode == "artist" %}О художнике{% else %}Смотреть работы{% endif %} <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+{% endfor %}
+</div>
+{% else %}
+{% if selected %}
+<a class="collection-back" href="{{ request.path }}">
+  <span aria-hidden="true">←</span> {% if mode == "artist" %}Все художники{% else %}Все направления{% endif %}
+</a>
+<section class="profile">
+{% if selected.info.image %}<figure><img src="/static/{{ selected.info.image }}" alt="{{ selected.name }}"><figcaption>{{ selected.info.credit }}</figcaption></figure>{% endif %}
+<div><h1>{{ selected.name }}</h1>
+<small>{{ selected.info.period|default:selected.cover.era }}</small>
+{% if selected.info %}<p>{{ selected.info.intro }} {{ selected.info.detail }}</p>{% endif %}
+</div></section>
+{% endif %}
+{% for w in rows %}<a class="row" href="/painting/{{ w.pk }}/"><img src="{{ w.src }}" alt="{{ w.title }}">
+<h2>{% if mode == 'era' %}{{ w.era }}, {{ w.year }}{% else %}{{ w.title }}{% endif %}</h2>
+<div>{% if mode == 'era' %}{{ w.title }}{% else %}{{ w.artist }}{% endif %}<small>{{ w.year }}　 /　 {{ w.style }}</small></div></a>{% endfor %}
+{% endif %}
+{% for post in posts %}<a href="/journal/{{ post.pk }}/"><h2>Журнал — {{ post.title }}</h2></a>{% endfor %}
+{% if not rows and not posts %}<p>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>{% endif %}</div></section>{% endblock %}

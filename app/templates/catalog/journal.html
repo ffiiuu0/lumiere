@@ -1,0 +1,36 @@
+{% extends "layout/base.html" %}
+{% block theme %}journal-page{% endblock %}
+{% block main %}
+<section class="inside issue">
+<div class="issue-head">
+<h1><a href="/journal/">Журнал музея</a></h1>
+{% if posts|length > 1 %}
+<div class="issue-nav" hidden>
+<button data-issue="-1" aria-label="Предыдущая статья">←</button>
+<span id="issue-number" aria-live="polite"></span>
+<button data-issue="1" aria-label="Следующая статья">→</button>
+</div>
+{% endif %}
+</div>
+{% for a in posts %}
+<div class="canvas{% if not a.work_id %} issue-text-only{% endif %}" {% if not forloop.first %}hidden{% endif %}>
+{% if a.work_id %}<a href="/painting/{{ a.work_id }}/"><img src="{{ a.work.src }}" alt="{{ a.work.title }}"></a>{% endif %}
+<article>
+<div class="pages" tabindex="0" aria-label="Текст статьи">
+<h2>{% if detail %}{{ a.title }}{% else %}<a href="/journal/{{ a.pk }}/">{{ a.title }}</a>{% endif %}</h2>
+{% if detail %}{{ a.body|linebreaks }}{% else %}<p>{{ a.body|truncatewords:36 }}</p>{% endif %}
+</div>
+<div class="page-nav" hidden>
+<button data-page="-1" aria-label="Предыдущая страница">←</button>
+<span aria-live="polite"></span>
+<button data-page="1" aria-label="Следующая страница">→</button>
+</div>
+<div class="issue-actions">
+{% if detail %}<a href="/journal/">К журналу</a>{% else %}<a href="/journal/{{ a.pk }}/">Читать статью</a>{% endif %}
+{% if a.work_id %}<a href="/painting/{{ a.work_id }}/">Рассмотреть картину</a>{% endif %}
+</div>
+</article>
+</div>
+{% empty %}<p>Пока нет публикаций.</p>{% endfor %}
+</section>
+{% endblock %}

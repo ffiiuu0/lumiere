@@ -1,0 +1,20 @@
+{{ errors }}
+{% for field, field_errors in fields %}
+<div>
+  {% if field.name == "password1" %}
+    {{ field.label_tag }}
+    <div class="helptext" id="id_password1_helptext"><ul>
+      {% for text, failed in rules %}
+        <li{% if failed %} class="failed-rule" role="alert"{% endif %}><span>{{ text }}</span></li>
+      {% endfor %}
+    </ul></div>
+    {{ field }}
+  {% elif field.name == "password2" %}
+    {{ field.label_tag }}
+    <div id="id_password2_helptext" class="helptext{% if mismatch %} failed-rule{% endif %}"{% if mismatch %} role="alert"{% endif %}><span>{{ field.help_text }}</span></div>
+    {{ field }}
+  {% else %}
+    {{ field.as_field_group }}
+  {% endif %}
+</div>
+{% endfor %}

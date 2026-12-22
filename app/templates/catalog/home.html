@@ -1,0 +1,31 @@
+{% extends "layout/base.html" %}
+{% block main %}
+{% if sea %}
+<section class="exhibit" aria-label="Море в живописи">
+<div class="hero">
+{% for w in sea %}
+<img class="slide{% if forloop.first %} current{% endif %}" src="{{ w.src }}" alt="" data-link="/painting/{{ w.pk }}/" data-caption="{{ w.artist }}, «{{ w.title }}», {{ w.year }}" {% if forloop.first %}fetchpriority="high"{% endif %}>
+{% endfor %}
+<div class="intro">
+<h1>Море в живописи</h1>
+<p>Три взгляда на стихию в искусстве XIX века</p>
+<div class="enter"><a href="/painting/{{ sea.0.pk }}/">Войти в зал <svg width="48" height="20" viewBox="0 0 48 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 10h46m-9-9 9 9-9 9"/></svg></a></div>
+</div></div>
+<div class="browse">
+<span id="caption" aria-live="polite">{{ sea.0.artist }}, «{{ sea.0.title }}», {{ sea.0.year }}</span>
+<div class="switch" hidden>
+<button aria-label="Предыдущая картина" data-step="-1">←</button>
+<span><b id="position">01</b> / {{ sea|length|stringformat:"02d" }}</span>
+<button aria-label="Следующая картина" data-step="1">→</button>
+</div></div></section>
+{% endif %}
+<section class="guide"><h2>Путеводитель</h2>
+<a href="/collection/era/"><small>01</small>По эпохам</a>
+<a href="/collection/style/"><small>02</small>По направлениям</a>
+<a href="/collection/artist/"><small>03</small>По художникам</a></section>
+{% if feature %}
+<section class="feature"><a href="/journal/{{ feature.pk }}/" class="detail"><img loading="lazy" src="{{ feature.work.src }}" alt="{{ feature.work.title }}"></a>
+<div><a href="/journal/">Журнал музея</a><h2><a href="/journal/{{ feature.pk }}/">{{ feature.title }}</a></h2>
+<p>{{ feature.body|truncatewords:25 }}</p><a href="/journal/{{ feature.pk }}/">Читать статью</a></div></section>
+{% endif %}
+{% endblock %}

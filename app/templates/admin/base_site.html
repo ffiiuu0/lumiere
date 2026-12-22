@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="icon" href="{% static 'icon.svg' %}">
+<link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+<style>
+  :root {
+    --font-family-primary: var(--body-font);
+    --font-family-monospace: var(--body-font);
+  }
+</style>
+{% endblock %}

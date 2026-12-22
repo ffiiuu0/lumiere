@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+production-data/
+collected/
+.env
+*.sqlite3
+*.sqlite3-*
+startup-error.txt

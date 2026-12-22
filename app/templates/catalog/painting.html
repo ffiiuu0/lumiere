@@ -1,0 +1,22 @@
+{% extends "layout/base.html" %}
+{% block theme %}dark{% endblock %}
+{% block header %}{% endblock %}{% block footer %}{% endblock %}
+{% block main %}
+<section class="hall">
+<div class="spread"><a href="/">Вернуться в музей</a><a href="/collection/era/">{% if work.original <= 3 %}Море в живописи{% else %}Собрание{% endif %}　 /　 {{ index|stringformat:"02d" }} из {{ total|stringformat:"02d" }}</a></div>
+<div class="canvas">
+<button data-zoom aria-label="Рассмотреть целиком"><img src="{{ work.src }}" alt="{{ work.title }}"></button>
+<article><div><a href="/collection/artist/?artist={{ work.artist|urlencode }}">{{ work.artist }}</a>
+<h1>{{ work.title }}</h1>
+<a href="/collection/style/?style={{ work.style|urlencode }}">{{ work.year }}　 /　 {{ work.style }}</a>
+</div>
+<div class="story" tabindex="0" role="region" aria-label="О картине">{{ work.story|linebreaks }}</div>
+<div class="related">
+{% if work.file %}<p><a href="/document/work/{{ work.pk }}/">Скачать материалы</a></p>{% endif %}
+{% for a in posts %}<p><a href="/journal/{{ a.pk }}/">{{ a.title }}</a></p>{% endfor %}
+<a href="/chat/">Обсудить с экскурсоводом</a>
+</div></article></div>
+<div class="controls"><button data-zoom>Рассмотреть целиком</button>
+<div class="spread"><a href="/painting/{{ prev }}/">Предыдущая</a><a href="/painting/{{ next }}/">Следующая</a></div></div></section>
+<dialog><button id="close">Закрыть просмотр</button><img src="{{ work.src }}" alt="{{ work.title }}"></dialog>
+{% endblock %}

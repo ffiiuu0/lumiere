@@ -1,0 +1,38 @@
+@font-face {
+  font-family: inter;
+  src: url(inter-cyrillic-400-normal.woff2);
+  font-display: swap;
+  unicode-range: U+0400-052F;
+}
+
+@font-face {
+  font-family: inter;
+  src: url(inter-latin-400-normal.woff2);
+  font-display: swap;
+  unicode-range: U+0000-024F,U+2000-206F;
+}
+
+@font-face {
+  font-family: cormorant-garamond;
+  src: url(cormorant-garamond-cyrillic-400-normal.woff2);
+  font-display: swap;
+  unicode-range: U+0400-052F;
+}
+
+@font-face {
+  font-family: cormorant-garamond;
+  src: url(cormorant-garamond-latin-400-normal.woff2);
+  font-display: swap;
+  unicode-range: U+0000-024F,U+2000-206F;
+}
+
+@font-face {
+  font-family: navigation-symbols;
+  src: local("Segoe UI Symbol");
+  unicode-range: U+2190-2199;
+}
+
+:root {
+  --body-font: inter, navigation-symbols, sans-serif;
+  --display: cormorant-garamond, var(--body-font);
+}

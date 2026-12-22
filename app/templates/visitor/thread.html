@@ -1,0 +1,11 @@
+{% for m in thread %}
+<div class="chat-message{% if m.guide == responding %} chat-message-own{% endif %}">
+  <div class="chat-meta">
+    <span>{% if m.guide == responding %}Вы{% elif m.guide %}Экскурсовод{% else %}{{ m.visitor.first_name|default:m.visitor.username }}{% endif %}</span>
+    <time datetime="{{ m.date|date:'c' }}">{{ m.date|date:"d.m H:i" }}</time>
+  </div>
+  <p>{{ m.body }}</p>
+</div>
+{% empty %}
+<p class="chat-empty">Напишите экскурсоводу. Ответ появится в этом окне.</p>
+{% endfor %}

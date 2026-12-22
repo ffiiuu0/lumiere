@@ -1,0 +1,27 @@
+{% extends "layout/base.html" %}
+{% block theme %}chat-page{% endblock %}
+{% block main %}
+<section class="split">
+  <div class="chat-panel">
+    <h1>Чат с экскурсоводом</h1>
+    {% if visitors %}
+    <details class="chat-dialogs" {% if not recipient %}open{% endif %}>
+      <summary>Диалоги</summary>
+      <ul>
+        {% for u in visitors %}
+        <li><a href="/chat/{{ u.pk }}/"{% if u == recipient %} aria-current="page"{% endif %}>{{ u.get_full_name|default:u.username }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    {% if recipient %}<h2 class="chat-recipient">Переписка с {{ recipient.get_full_name|default:recipient.username }}</h2>{% endif %}
+    <div id="thread" role="log" aria-label="Переписка" tabindex="0">{% include "visitor/thread.html" %}</div>
+    <form class="chat-compose" method="post">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button class="primary">Отправить</button>
+    </form>
+  </div>
+  <img src="/static/art/2.webp" alt="">
+</section>
+{% endblock %}
